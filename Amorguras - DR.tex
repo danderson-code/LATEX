@@ -1,0 +1,755 @@
+% ============================================================
+%  NOVELA POÉTICA: AMORGURAS
+%  Diseño Final: Citas Púrpuras y Páginas en Blanco Limpias
+% ============================================================
+
+\documentclass[12pt,twoside,spanish,openright]{book}
+
+% ── 1. CODIFICACIÓN Y LENGUAJE ──────────────────────────────
+\usepackage[spanish, es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+
+\usepackage[most]{tcolorbox}
+
+
+% Definición del color si no lo tienes
+\definecolor{geoteal}{HTML}{008080}
+
+
+% ── 2. TIPOGRAFÍA UNIFICADA (PALATINO) ──────────────────────
+\usepackage{mathpazo} 
+\usepackage[final, tracking=true, spacing=true]{microtype}
+
+% ── 3. COLORES PERSONALIZADOS ────────────────────────────────
+\usepackage{xcolor}
+\definecolor{geoteal}{RGB}{30, 100, 110}   % Verde protagonista
+\definecolor{geoocher}{RGB}{160, 120, 50}  % Ocre dorado
+\definecolor{geopurple}{RGB}{110, 40, 110} % Púrpura para citas
+\definecolor{geodark}{RGB}{30, 30, 30}     % Texto principal
+\definecolor{geogray}{RGB}{190, 190, 190}  % Achurados
+
+% ── 4. GEOMETRÍA (FORMATO 6x9 PULGADAS) ──────────────────────
+\usepackage{geometry}
+\geometry{
+    paperwidth=6in, paperheight=9in,
+    tmargin=3.5cm, bmargin=3.5cm, 
+    lmargin=3cm, rmargin=2.5cm,
+    headsep=1cm, footskip=1.5cm
+}
+
+\setlength{\parskip}{7pt}  % ajusta el valor
+
+
+% ── 5. PAQUETES DE DISEÑO ────────────────────────────────────
+\usepackage{lettrine}
+\usepackage{fourier-orns}
+\usepackage[explicit]{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lipsum}
+
+% ── 6. CONFIGURACIÓN DE LA LETRINA ───────────────────────────
+\input{GoudyIn.fd}
+\newcommand*\initfamily{\usefont{U}{GoudyIn}{xl}{n}}
+\renewcommand{\LettrineTextFont}{\relax} 
+\renewcommand{\LettrineFontHook}{\initfamily}
+\setcounter{DefaultLines}{3}
+\setlength{\DefaultFindent}{0.5em}
+
+% ── 7. DISEÑO DE CAPÍTULOS ───────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\centering}
+  {\textcolor{geoocher}{\decotwo}}
+  {10pt}
+  {\huge\itshape\color{geoteal} #1}
+  [\vspace{5pt}\textcolor{geoteal!20}{\rule{3cm}{0.5pt}}]
+
+% ── 8. ÍNDICE ACHURADO ───────────────────────────────────────
+\titlecontents{chapter}[0pt]
+  {\addvspace{1.5pc}\itshape\large}
+  {} 
+  {}
+  {\quad\titlerule*[0.5pc]{\textcolor{geogray}{.}}\quad\bfseries\contentspage}
+
+% ── 9. PIE DE PÁGINA INTERCALADO ─────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\scshape\color{geogray} Amorguras}
+
+\fancyfoot[LE]{% Izquierda en pares
+  \textcolor{geoteal}{\leafleft \enspace \small\itshape\thepage}%
+}
+\fancyfoot[RO]{% Derecha en impares
+  \textcolor{geoteal}{\small\itshape\thepage \enspace \leafright}%
+}
+
+\renewcommand{\headrulewidth}{0pt}
+
+% Estilo para páginas donde inicia capítulo
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[LE]{\textcolor{geoteal}{\leafleft \enspace \small\itshape\thepage}}
+  \fancyfoot[RO]{\textcolor{geoteal}{\small\itshape\thepage \enspace \leafright}}
+}
+
+% Comando para que las páginas sobrantes sean TOTALMENTE blancas
+\makeatletter
+\def\cleardoublepage{\clearpage\if@twoside \ifodd\c@page\else
+  \hbox{}
+  \thispagestyle{empty}
+  \newpage
+  \if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+
+% ── 10. COMANDO PARA FRASES (PÚRPURA) ────────────────────────
+\newcommand{\frase}[2]{%
+  \begin{flushright}
+    \begin{minipage}{0.7\textwidth}
+      \begin{flushright}
+        \itshape\small\color{geopurple} ``#1''\\ % Color Púrpura
+        \vspace{0.2cm}
+        \scshape\footnotesize\color{geogray} --- #2
+      \end{flushright}
+    \end{minipage}
+  \end{flushright}
+  \vspace{1cm}
+}
+
+% ============================================================
+%  DOCUMENTO
+% ============================================================
+\begin{document}
+
+% ── PORTADA ──────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{3cm}
+    {\fontsize{42}{48}\selectfont\itshape\color{geoteal} Amorguras}\\[0.6cm]
+    {\large\scshape\color{geoocher} (Haz sonreír a tus lágrimas)}\\[1cm]
+    {\normalsize\scshape\color{geodark} Daniel Ramos}\\[2cm]
+    \textcolor{geoteal!40}{\decofourleft\quad\decoone\quad\decofourright}
+    \vfill
+    {\small\scshape Edición Especial}\\[0.2cm]
+    {\small\color{geogray} 2026}
+\end{center}
+\clearpage \thispagestyle{empty} % Página blanca tras portada
+
+% ── DEDICATORIA ──────────────────────────────────────────────
+\thispagestyle{empty}
+\vspace*{7cm}
+\begin{flushright}
+    \itshape\large\color{geoteal}
+    Para Romina,\\
+    \vspace{0.5cm}
+    \color{geodark}
+    por ser la luz que enseña\\
+    a mis lágrimas el camino de la risa.
+    \vspace{1cm}
+    \textcolor{geoocher}{\decoone}
+\end{flushright}
+\cleardoublepage
+
+
+% ── ÍNDICE ───────────────────────────────────────────────────
+% ── ÍNDICE ───────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{center}
+    \textcolor{geoocher}{\decotwo}\\[0.4cm]
+    {\large\scshape\color{geoteal} Contenido del Alma}\\[0.3cm]
+    \textcolor{geoteal!20}{\rule{3cm}{0.5pt}}
+\end{center}
+
+\vspace{1cm}
+
+% ── SECCIÓN DEL PRÓLOGO ──────────────────────────────────────
+% ── PRÓLOGO (Insertar después de la dedicatoria y antes del índice) ──
+\cleardoublepage
+\thispagestyle{plain}
+
+\begin{center}
+    \textcolor{geoocher}{\decotwo} \\
+    \vspace{0.5cm}
+    {\huge\itshape\color{geoteal} Prólogo} \\
+    \vspace{10pt}
+    \textcolor{geoteal!20}{\rule{3cm}{0.5pt}}
+\end{center}
+
+\vspace{1cm}
+
+\lettrine{\textcolor{geoteal}{C}}{ada} página que estás a punto de leer es un viaje por los rincones más profundos del autor. Este no es solo un libro sobre el amor; es una travesía emocional que desentraña las sutilezas de los sentimientos humanos, una exploración de emociones que surgen desde lo más íntimo de su ser y que, a veces, desafían los límites de las palabras.
+
+En estas páginas, el autor se despoja de todas las máscaras y se revela ante ti en su estado más vulnerable. No encontrarás aquí una narrativa convencional sobre el amor y el desamor, sino un retrato honesto y a menudo crudo de lo que significa entregarse sin reservas y enfrentar la profundidad del dolor y la desilusión. \textbf{“Amorguras”} es un viaje que transita entre la dulzura sublime del amor y la amarga realidad de la pérdida.
+
+Cada relato, cada reflexión y cada emoción plasmada en estas páginas sirven como un espejo de la experiencia humana, recordándonos que, a pesar de la complejidad y la contradicción de nuestros sentimientos, nos conectan con lo más esencial de nuestra existencia. Este libro no pretende ofrecer respuestas definitivas ni fórmulas mágicas para el amor, sino que te invita a acompañar al autor en una exploración íntima y personal.
+
+Te invita a experimentar con intensidad cada matiz de emoción que aquí se presenta. A través de esta lectura, busca no solo tocar tu corazón, sino también desafiarlo, cuestionarlo y, finalmente, inspirarlo a sentir más profundamente.
+
+Bienvenido a este viaje de amor y amargura, de luces y sombras. Que encuentres en estas páginas un reflejo de tu propia vida y que, al cerrar este libro, algo en ti haya cambiado, aunque sea un pequeño fragmento de tu ser.
+
+\vspace{1.5cm}
+
+\begin{flushright}
+    \textbf{\scshape Su gran amigo, Jaime.}\\
+    \textcolor{geoteal}{\decofourleft}
+\end{flushright}
+
+\cleardoublepage
+% ── FIN DEL PRÓLOGO ──────────────────────────────────────────
+
+
+\tableofcontents
+\cleardoublepage
+
+
+% ── CAPÍTULO: ME TIEMBLAN LOS SENTIMIENTOS ──────────────────
+\chapter{Me Tiemblan los Sentimientos}
+
+\frase{Recordar es todo, menos volver a vivir...}{Daniel Ramos}
+
+\lettrine{\textcolor{geoteal}{E}}{scribí} esto para no desaparecer. No hay otra razón. Cuando llegas al fondo, cuando ya no queda nada —ni orgullo, ni esperanza, ni ganas de levantarte— lo único que te sostiene son las palabras. No porque sirvan para algo. No porque alguien vaya a leerlas. Sino porque mientras escribes, todavía existes. Y yo necesitaba eso. Necesitaba una prueba de que seguía aquí, aunque fuera solo teclas y clics. Llegué a ese punto solo, como se llega siempre a los lugares importantes: sin compañía, sin aplausos, sin nadie que te diga que vas a estar bien. Esperé. Esperé mucho. Esperé como un idiota creyendo que alguien vendría a buscarme, que alguna mano aparecería en medio de toda esa mierda. Pero no vino nadie. Tú no viniste. Y ahí, en ese silencio que pesaba más que cualquier palabra, entendí que estaba solo. Que siempre lo estuve. Que tendría que atravesar esto con nada más que estas letras, que son, al final, todo lo que no pude decirte cuando todavía me quedaba voz. Cuando todavía creía que decir las cosas servía de algo.
+
+Las tormentas al principio venían de afuera. La vida te golpeaba y dolía pero al menos podías señalar de dónde venía el golpe y ponerle un nombre y odiarlo si querías. Y después pasaba. Te dejaba tirado pero se iba y eso ya era algo. Lo que nadie te cuenta es que existen otras tormentas que no vienen de ningún lado porque nacen dentro de uno mismo y se alimentan de todo lo que fuiste y perdiste y ya nunca vas a recuperar. Esas son las que te destruyen de verdad. No avisan. No hacen ruido. Trabajan en silencio mientras duermes o mientras miras la pared o mientras finges que todo está bien. Y llega un día en el que, al mirarte al espejo, te enfrentas a un reflejo que ya no reconoces, como si la persona que eras se hubiera desvanecido en el tiempo, dejando solo una sombra de lo que fuiste.
+
+Algo se quebró adentro y no sabes cuándo ni cómo ni si tiene arreglo. Esas tormentas no te matan de una vez porque matarte de una vez sería un acto de piedad y la vida no conoce esa palabra. Te van vaciando de a poco hasta que un día te das cuenta de que ya no sientes rabia ni tristeza ni nada que se parezca a estar vivo. Y lo peor es que no se van. No tienen adónde ir porque son tuyas y te pertenecen como te pertenece el insomnio de las tres de la mañana cuando todos duermen y tú sigues ahí tirado mirando el techo preguntándote en qué momento todo se fue al diablo. Te levantas con ellas y caminas con ellas y te acuestas con ellas y en algún momento dejas de esperar que se vayan porque entiendes que esto ya no es una tormenta que pasa. Esto eres tú ahora. Y cuando lo entiendes de verdad y lo aceptas porque no te queda otra es cuando empiezas a olvidar cómo era la vida antes.
+
+Hubo un tiempo en que me levantaba cada mañana y el día tenía algún propósito, o al menos la promesa de uno. Pero ese tipo que creía en promesas ya no está. Se fue, sin dejar ni huella ni dirección, como si nunca hubiera existido, dejando solo este vacío que ahora llamo mi vida. Lo que quedó es esto que ahora escribe, que ya ni siquiera se reconoce en el espejo. Los días se empiezan a repetir y a vaciarse hasta que ya no sabes si es lunes o jueves, o si alguna vez importó la diferencia. Es una espiral que te arrastra hacia abajo, y cada vuelta te aleja más de quien eras. Te vas borrando poco a poco, como una foto vieja expuesta al sol, que pierde color hasta que un día alguien la mira y ya no sabe qué había ahí. Eso me pasa a mí. Me estoy desvaneciendo y lo sé, y no puedo hacer nada. Intento aferrarme a algo, pero mis manos solo agarran aire, y busco una razón para seguir, pero no la encuentro. Y sigo buscando porque es lo único que sé hacer. Me convertí en un fantasma que camina entre gente que no lo ve, por un mundo que dejó de reconocer hace tiempo. A veces me detengo en cualquier esquina solo para verificar que sigo aquí. Me toco el pecho, solo para sentir si todavía hay algo latiendo. Y late. Y respiro. Pero respirar no es vivir. Respirar es solo la prueba más cruel de que el cuerpo sigue funcionando, aunque todo lo demás ya se haya apagado hace mucho.
+
+He pensado en irme. Más de una vez. Sabes perfectamente a qué me refiero. He caminado hasta el borde tantas veces que ya conozco su forma, su textura, ese vértigo que se clava en el estómago cuando miras hacia abajo, y una parte de mí susurra que todo sería tan fácil, como si dejarse ir fuera la única salida. La otra parte, sin embargo, permanece en silencio, agotada de buscar razones, como si ya no tuviera fuerzas para defender lo que queda de mí. He estado allí, quieto, sintiendo cómo el aire presiona mi espalda, como si el mismo mundo me diera su permiso para desaparecer. Y en ese momento, cuando todo podría terminar, cuando el dolor por fin podría callarse, aparecen ellos. Mi familia. No soy yo quien aparece, porque ya no soy razón suficiente para seguir. No queda nada en mí que valga la pena proteger, ni salvar, ni mantener con vida. Pero ellos sí. Ellos que no tienen la culpa de nada y que cargarían con esto para siempre si yo decidiera soltar. Pienso en sus mañanas preguntándose qué podrían haber hecho distinto. Pienso en sus noches sin poder dormir buscando señales que no supieron leer. Pienso en ese agujero que dejaría en sus vidas y que ningún tiempo llenaría jamás. Y entonces retrocedo. No por mí. Por ellos. Porque a veces las razones para seguir respirando no son tuyas sino de los que se quedan.
+
+Y en medio de todo este desastre sigues estando tú. Ahí, metida en cada rincón de mi cabeza, como si nunca te hubieras ido. Intenté odiarte. De verdad lo intenté. Busqué el rencor por todas partes, como quien busca una salida de emergencia en un edificio que se incendia. Pensé que si lograba odiarte, tal vez el amor dejaría de doler tanto, tal vez podría respirar de nuevo. Pero no lo encontré. Busqué y busqué, y lo único que hallé fue esto que todavía siento por ti, un sentimiento que no sirve para nada, que no se va, y que me está matando más lento que cualquier otra cosa. Un amor roto que ya no tiene adónde ir, pero que sigue ahí, ocupando espacio, como un mueble viejo que nadie quiere, pero nadie tira. Y lo más extraño es que también hay gratitud. Una gratitud amarga, que no entiendo del todo. Gratitud por haber llegado hasta el fondo de lo que soy, aunque ese fondo sea este pozo oscuro donde ahora vivo. Porque tú llegaste ahí. Nadie más se atrevió. Nadie más quiso. Con solo tocarme me quitaste la voz, y con solo irte me empujaste a este abismo donde escribo estas palabras que nunca vas a leer, y donde sigo hablándote aunque sé que ya no escuchas, y que probablemente nunca escuchaste. Lo causaste todo. Cada noche en vela. Cada mañana sin ganas. Cada palabra de este texto que es tuyo, aunque no lo quieras. Debería olvidarte. Debería arrancarte de mí como se arranca una astilla que se infectó y amenaza con pudrir todo lo demás. Pero no puedo. El olvido nunca fue mío. Nací sin ese don. Y ahora pago el precio de recordar todo, mientras tú probablemente ya olvidaste hasta mi nombre.
+
+Porque recordar no es volver a vivir. Eso lo dicen quienes no saben lo que es cargar con alguien dentro de la cabeza las veinticuatro horas del día. Recordar es peor. Recordar es un peso mucho más insoportable, como si cada memoria, cada fragmento del pasado, fuera una carga que se va acumulando en tu cuerpo, uno tras otro, sin descanso. Recordar es abrir la herida cada vez que cierras los ojos y darte cuenta de que nunca cicatrizó, y que probablemente nunca lo hará. Es revivir lo que ya pasó como si estuviera sucediendo ahora mismo, sentir el mismo dolor con la misma intensidad, aunque hayan pasado meses, años, o incluso toda una vida.
+
+Los recuerdos no se lloran solo cuando el tiempo ha creado la falsa ilusión de que ya hay distancia, de que todo se ha curado. Eso es mentira. A veces, el llanto llega en el mismo instante, cuando el recuerdo se revive y no puedes hacer nada para detenerlo. En ese mismo momento, mientras atraviesas nuevamente el dolor, como una película que nunca pediste ver, pero que no puedes apagar. El pasado y el presente se mezclan, se funden, y se convierten en la misma condena. Ya no sabes si lloras por lo que fue, por lo que es, o por lo que nunca será. En ese lugar al que no puedes volver, pero del que tampoco puedes escapar, solo queda esto: el nudo en la garganta que no suelta, la presión en el pecho que te impide respirar, y la certeza de que mañana será igual. Recordar es, a veces, simplemente desear que todo se apague de una vez. Preferir el vacío absoluto antes que seguir escuchando tu nombre en cada rincón de la cabeza. Cada vez que suena una canción, cuando alguien pasa que te recuerda, o simplemente, cada vez que sigues respirando.
+
+Y sin embargo, sigo aquí. Sigo caminando, aunque no sé hacia dónde. Sigo respirando, aunque cada vez cuesta más y cada vez entiendo menos para qué. Porque los recuerdos pueden destruirte, pueden mantenerte vivo, pueden ser la única compañía que te queda cuando todos se han ido, pero nunca van a ser suficientes para traerte de vuelta. Para verte una vez más.
+
+Y así sigo caminando, perdido entre sombras, rodeado de fantasmas que no descansan. Camino sabiendo que este sendero no lleva a ningún lado, y que por más que lo desee, por más que lo pida cada noche, no me va a devolver a ti. Pero sigo. Porque aún no me detengo. Porque estas palabras, aunque no te alcancen, aunque se disuelvan en el vacío, aunque nunca lleguen a tus ojos, son la única prueba de que alguna vez fuimos algo. De que alguna vez exististe en mi vida. De que alguna vez yo existí en la tuya.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ── CUERPO DEL LIBRO ─────────────────────────────────────────
+% ── Viviendo en el «Gehena»
+\chapter{Viviendo en el «Gehena»}
+
+\frase{El amor es una niebla que se quema con el primer sol de la realidad, pero mientras dura, te asfixia.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{H}}{e} leído tus ojos, y aun así, nada de lo que te he dicho ha logrado quedarse en ti. Hay cosas que, al intentar decirlas, se deforman; no por falta de verdad, sino porque no encuentran la forma exacta de existir en voz. Entonces las dejo salir a medias, las rodeo, las desvío… como si al no nombrarlas del todo pudieran conservar algo de su pureza.
+
+Pronto mis manos dejarán de escribir y mis pensamientos empezarán a desvanecerse. ¿Y qué significa, en realidad, «pronto»? Tal vez cuando el verano termine de apagarse en los bordes del día. Tal vez hoy mismo, en el instante en que decida borrarme sin ruido de todos los lugares donde aún parezco existir. O quizá no ocurra nunca… y tenga que seguir habitando esta forma incierta de estar, este murmullo constante que no se calla ni siquiera cuando todo parece en silencio.
+Ser estúpido y hacer cosas estúpidas: ese parece ser mi único talento real. Lo digo porque jamás, en toda mi vida, me habría imaginado escribiendo este tipo de cosas. Y, sin embargo, aquí estoy, escribiéndolas, como si cada palabra fuera un intento torpe de alcanzar algo que siempre se me escapa.
+
+Cuando llegué a aquel centro preuniversitario —un martes, para ser exactos— todo parecía fuera de sitio. Primer día, salón 304, curso: Razonamiento Verbal. Llegué tarde, como muchos otros, atrapado en esa multitud indecisa que espera instrucciones como si alguien más pudiera ordenarles el destino. La espera fue inútil, casi absurda: demasiado tiempo para una indicación tan simple.
+
+Subí. No encontré a nadie que orientara, pero sí el número del salón. A través del vidrio de la puerta vi al profesor ya en plena clase, como si el tiempo hubiera empezado sin mí. Toqué una vez: nada. Toqué otra: esta vez levantó la mirada, se acercó y abrió.
+
+—Buenos días, profesor. Disculpe la tardanza.
+
+Me dejó pasar sin hacer mayor problema. Elegí una carpeta adelante, rápido, con la absurda esperanza de no llamar la atención. No funcionó. El aula estaba sumida en un tedio espeso, compartido, como si todos estuviéramos atrapados en la misma pausa interminable.
+
+Para no sentirme fuera de lugar, saqué unas hojas e hice como si tomara apuntes. En realidad, dibujaba formas sin sentido y jugaba conmigo mismo al michi, perdiendo incluso en ese pequeño intento de distracción.
+
+«¿Por qué lo aburrido siempre parece extenderse más de lo que debería?», pensé.
+
+En medio de esa lentitud casi inmóvil, levanté la vista. Busqué rostros conocidos y encontré algunos amigos. Eso alivió un poco la sensación de no pertenecer del todo a ese lugar. Y entonces la vi.
+
+Tenía rulos, brackets, una gorra marrón y una casaca de jean. Pero no era eso. Era la forma en que estaba ahí: concentrada, ajena a todo lo demás. Cuando nuestras miradas se cruzaron por un instante, volvió de inmediato a su hoja, como si lo importante estuviera únicamente en lo que tenía frente a ella.
+
+Y supe —sin saber por qué— que yo no formaba parte de ese mundo.
+
+«Deja de pensar y ponte a resolver», me dije. Y lo intenté.
+
+La práctica no era sencilla. Tenía su dificultad. No habían pasado ni cinco minutos cuando el profesor empezó a revisar respuestas en voz alta. Me tensé. No había avanzado casi nada. Y equivocarme no era una opción —no frente a ella—, como si acertar pudiera, de alguna manera absurda, hacerme visible.
+
+“La primera impresión solo se da una vez”, solía decir el profesor.
+
+No me señaló. Por suerte.
+
+La clase terminó como empiezan y acaban casi todas: sin dejar huella. Pero yo ya no estaba pensando en el curso, ni en el examen, ni en lo que vendría después.
+
+Estaba pensando en ella.\\
+En sus rulos.\\
+En esa forma silenciosa de estar en el mundo como si todo lo demás no importara... 
+
+
+
+% ── El Amor de dos no Necesita de la Aprobación del Mundo  
+
+\chapter{El Amor de dos no Necesita de la Aprobación del Mundo}
+\frase{Ven a dormir conmigo: no haremos el amor, él nos hará.}{Julio Cortázar}
+
+\lettrine{\textcolor{geoteal}{M}}{e encantaría} vivir en un lugar de invidentes, así podríamos caminar juntos agarrados de la mano sin temores, sin preocupaciones… Así podríamos besarnos hasta embriagarnos como lo hemos hecho algunas veces. Así no sentiría que mis barrotes eres tú misma; así sentiría que de verdad me amas, y no sentiría vacías tus palabras cuando me dices «te quiero».
+
+Me encantaría vivir en los caminos del amor, porque allí no le pondríamos pausa a aquellos besos que tanto me gusta darte. Me encantaría vivir en un lugar sin luz, así nadie nos pondría al descubierto entre la multitud, porque es allí donde no te gusta estar. Me encantaría vivir entre gente que al mirarnos no dijera nada, porque el amor es de dos, y los terceros salen sobrando.
+
+Me encantaría ser abstracto y, a la vez, ser visible solo a tus ojos; así solo tú notarías mi presencia, así viviría en la expansión como las cosas infinitas: como el ámbar, el almizcle, el benjuí y el incienso. Me encantaría que a ti te encantara lo que a mí me encanta: hablo de estar contigo, a todas horas, a cada instante, sin miedo a nada… Sin miedo a nadie.
+
+% ── Hay paisajes que solo puedes contemplar  
+
+\chapter{Hay paisajes que solo puedes contemplar}
+\frase{Escribir es buscar en el vacío palabras para lo que no tiene nombre.}{Alejandra Pizarnik}
+
+\lettrine{\textcolor{geoteal}{A}}{ntes} de escribir este capítulo estaba viendo ese cielo vacío, sin estrellas, que muy bien dice cómo me siento. Pero ayer tenía esa sensación de mariposas en el estómago, escarbando de entre migajas de amor que aún quedan. Estoy seguro de que a ellas también les aterra la muerte, y que en esas migajas encuentran atisbos de esperanza que pronto, lentamente, han de extinguirse. Yo las compadezco hasta el punto de que no me atrevo a decirles que pronto morirán.
+
+¡Cómo he de decirles aquello que tanto temía que pasara! ¡Cómo he de decirles que lo he echado a perder todo por mi estúpido silencio! Sin embargo, su agonía también significa una agonía mía. Yo no sé por cuánto tiempo podré mantenerlas vivas dentro de mí; es que a veces me levanto pensando que aún me quieres, y esa dosis de tan bonita sensación es quien da vida a sus alas, la que da vida a mi vida.
+
+Pero otras veces, como ahora al escribir estas líneas, siento cómo mi corazón se fragmenta en metáforas que ralentizan cada palpitar. Es entonces cuando solo puedo ver una luz blanca conduciéndome por esa senda cuyo paisaje es el manto de tu piel, ese mador que yo bebí a besos hasta quedar exhausto. En esa claridad, distingo de nuevo tus colinas perfectamente puestas, adornando el hermoso paisaje que nace justo ahí, arriba de tu ombligo.
+
+No quisiera olvidarme de tan hermoso cabello que huele a paraíso, cuyo eufemismo «zarcillos de primavera» me encanta más. Desearía morir y eternamente quedar atrapado en esa eterna primavera que eres tú, primavera cuyo fruto intacto que albergas quisiera probar.
+
+Porque esto no es el oficio de quien finge sentir; es la verdad desnuda que desde mis ojos se derrama. No busco el aplauso de los que solo saben de reglas y formas frías; busco que entiendas que estas palabras son mis deseos vivos, los mismos que tú, con la fuerza de un milagro, supiste despertar de su largo sueño.
+
+% ── Ella un «Iceberg», yo el «Titanic» 
+
+\chapter{Ella un «Iceberg», yo el «Titanic»}
+\frase{Tú eres el cuchillo con el que me exploro a mí mismo.}{Franz Kafka}
+
+\lettrine{\textcolor{geoteal}{E}}{scuché} una canción que decía que el brillo de quien se ama puede opacar a la luz misma. Curiosamente yo me considero luz y me he sentido opacado, «orgullosamente opacado», por tan hermosa Venus de Milo. Es que tu belleza infinita, cual iceberg en medio del mar esculpido perfectamente por las olas, hace de ti la mejor obra de arte.
+
+En ese lugar preciso donde la Luna y el Sol pueden contemplarte, principia nuestro mundo; ese rincón donde marinos aventureros han encontrado el mejor refugio para la muerte. ¡Qué mejor refugio eterno el que ofreces! Siento una necesidad ferviente de tenerte y chocarme contra la realidad sofocante que en verdad eres. Soy un barco a la deriva, viajando entre la niebla oscura, dispuesto a encontrarte así tenga que mendigar una señal tuya.
+
+De pronto, la señal tan esperada llega a mí con ráfagas de viento frío que anuncian que estamos destinados a encontrarnos. Puedo verte entonces. Acelero, acelero como quien sabe que se va a estrellar, y un dolor indescriptible me habla en forma de recuerdos, en forma de momentos que vivimos. Agonizo lentamente, como quien recibe una herida que no busca matar de golpe, sino saborear cada minuto del dolor.
+
+¿Cómo podría mantenerme tranquilo si la muerte se lleva lo más hermoso de mí, la parte que más amo? Esa vida juntos, esa que no solo llegamos a vivir, sino sobre todo la que nos faltaba por vivir. Es ese futuro el que se hunde conmigo, dejando mis restos inmóviles mientras el naufragio termina de consumirme. En el fondo de este abismo, mi último recuerdo es tu rostro; el único faro en medio de mi destrucción, donde todo lo que soy se detiene y yo vuelvo a ser lo que era... apenas un vacío «Antes de ti».
+
+% ── El arte de no pertenecerse
+\chapter{El arte de no pertenecerse}
+\frase{Solo porque alguien no te ame como tú quieres, no significa que no te ame con todo su ser.}{Gabriel García Márquez}
+
+\lettrine{\textcolor{geoteal}{Y}}{ cuando} formes comillas perfectas en su rostro, querrás sentirte talentoso, aun sabiendo que su sonrisa fue forzada. Cuando escribas misivas los días en que no la ves, estarás ansioso por leerlas todas para expresarle tu amor en letras que, más que tuyas, ya son de ella.
+
+Cuando en las noches no puedas dormir a causa de tus pesadillas, querrás oír su voz diciéndote: «Tranquilo cariño, solo fue una pesadilla». Cuando agarres su mano y sientas que encaja perfectamente con la tuya, querrás jamás soltarla. Cuando vayan a su lugar favorito y sientan que han creado un pequeño mundo, querrán formar el más grande caos dentro de él para vivir en un infinito ciclo de amor.
+
+Cuando te veas al espejo y sientas que eres ese patito feo, y no encuentres en ti la belleza que el mundo exige, tu mente volará hacia ella: la única capaz de mirar a través de tus grietas. Y cuando las preguntas te invadan en la madrugada: «¿Tendrá frío? ¿Habrá cenado? ¿Estará bien?», descubrirás que has dejado de ser tu propia prioridad; es precisamente en ese olvido de ti mismo donde reside la única y verdadera dignidad del que ama.
+
+Cuando no te reconozcas porque nunca fuiste de fechas ni de flores, desearás no pertenecer a ese lugar común de los románticos. Cuando arranquen los ojos de tus cuencas y te dejen en completa oscuridad, querrás oír su voz pronunciando tu nombre desde el corazón. Cuando su prioridad no sea enviarte un mensaje, tendrás que comprenderla; su prioridad es el éxito, ser ese trampolín que solo estirando la mano podrán alcanzar.
+
+Cuando canten al unísono para el público infinito de las estrellas, reirán pensando que están locos, pero ¿acaso el amor no es eso? Cuando ella sienta tu tacto frío y tus manos partidas en gajos por una vida miserable, querrás apartarlas por temor, pero sentirás esa motivación extra, ese idioma de los suspiros que solo los que aman entienden.
+
+Cuando seas capaz de encontrarla sin necesidad de usar tus sentidos, cuando el para \textit{siempre }se te escape de las manos y entiendas que el tiempo es solo un pretexto para haberla conocido; cuando tus caídas ya no sean del cielo al suelo, sino de su boca a tu abismo; cuando encuentres a tu numen y te sientas nefelibata, cuando llores o cuando rías, y sobre todo, cuando aceptes que tu vida ya no te pertenece porque ahora respira en ella... entonces, y solo entonces, estarás viviendo.
+
+% ── Extrañándome, extrañándote
+\chapter{Extrañándome, extrañándote}
+\frase{A dondequiera que voy, me encuentro conmigo mismo y me desconozco.}{Piedad Bonnett}
+
+\lettrine{\textcolor{geoteal}{M}}{e he} preguntado en dónde está esa versión mía de antaño, a dónde fue a parar, dónde he de encontrarlo. Entonces me busco en lugares solitarios donde una realidad oscura me sumerge y no hay cuándo tocar fondo. Tal vez no lo entiendas, pero lo que trato de decir es que tú siempre fuiste la única persona que me mantuvo en tierra; ahora, recorro lugares que existen solo en mi cabeza y temo que solo ahí han de existir.
+
+El otro día hice un viaje que consistía básicamente en llegar a tu corazón, y vaya travesía en la que me adentré, porque no supe cómo llegar a ese espacio en donde se supone estaba yo. Así que di media vuelta y deseé ser un pulpo para darme ocho cachetadas y dejar de alucinar tanto. ¡Que alguien me ayude, por favor!
+
+Qué potente alucinógeno el que, con solo recordarte, puedes inyectar en forma de dosis. Tengo miedo, miedo de volverte a ver y sentir que para ti ya no significo nada. Pienso en ti al punto de que no quiero nunca más amar a nadie que no seas tú. Perdí el aliento hace mucho; simplemente he dejado de vivir y no quiero más tener esa sensación de mierda que me duele en demasía. Por favor, no seas tú quien apriete el gatillo, no seas tú quien me quite la última posibilidad de ser feliz.
+
+
+% ── Donde Dios no pudo estar, ella se quedó
+\chapter{Donde Dios no pudo estar, ella se quedó}
+\frase{Los brazos de una madre están hechos de ternura y los niños duermen profundamente en ellos.}{Víctor Hugo}
+
+\lettrine{\textcolor{geoteal}{M}}{uchas} veces me he preguntado si el verdadero amor existe, y hoy comprendo que sí. Lo veo en ella todo el tiempo, cada vez que la necesito; lo siento en cada abrazo y, más aún, cuando la veo llorar por mí. Solo yo puedo notar su preocupación y el esfuerzo que hace por verme feliz; definitivamente es un ángel disfrazado de milagro… es mi madre, es tu madre.
+
+Ellas entienden que lo más importante es la felicidad de los que tienen al lado. Nunca podrían pensar en sí mismas antes que en nosotros; no conocen el egoísmo cuando se trata de elegir entre su bienestar y el de sus hijos. Mi madre es una auténtica cuidadora; me lo demuestra una y otra vez, protegiéndome incluso cuando no tiene tiempo para cuidarse a ella misma.
+
+Y lo que termina por desarmar mis defensas es la quietud de su entrega: descubrir que detrás de cada desvelo y cada renuncia no hay rastro de queja, sino esa luz mansa del amor que no busca ser comprendido, sino simplemente ser el suelo que pisamos para no caer.
+
+
+% ── La historia que no protagonizo
+\chapter{La historia que no protagonizo}
+\frase{Hay personas que no saben amar, pero qué bien saben romperlo todo.}{Charles Bukowski}
+
+\lettrine{\textcolor{geoteal}{H}}{e intentado} a corazón abierto ser feliz, porque mi corazón arde dentro de mi pecho y eso no es figura de lenguaje: es el más auténtico dolor de un soso desesperanzado. Por eso, no me cuesta admitirlo: de mis ojos no solo caen lágrimas; es la única forma en que este incendio encuentra salida.
+
+Sabes, además, que todas las noches oigo en mi cabeza esa frase cliché de entre los alfeñiques: «Tal vez hubiera estado bien si fuera con cualquiera, menos conmigo»; y es precisamente ese ruidito molesto el que anuncia la llegada de un eterno silencio.
+
+Y aunque no le temo a la oscuridad, sí a lo que ese silencio anuncia: el instante preciso en que todo lo que alguna vez floreció comienza a marchitarse.
+
+Es justo ahí, en ese punto de quiebre, donde hablar solo se vuelve inevitable: una forma de despejar dudas sobre sentimientos que hace tiempo no existen, o peor, que nunca existieron. Así, tu nombre se ha vuelto un barrote en mi garganta, una incapacidad de hablar que me arranca la voz. Pero, incluso en medio de esta crueldad mía, llevo una fe inalcanzable en los seres humanos; creo que hay gente increíble, perdida como yo, y por eso no me importa romperme el corazón una vez más: porque así como me encontré en ti, me reconoceré en alguien más en el futuro.
+
+Bajo esa misma sensación de extravío, estoy perdido en un océano de personas que sufren mis mismos males. Tú nunca fuiste mi brújula; tu orgullo no te permite ser dirección ni punto de partida, pero sí mi punto final. Es curioso observar las marcas que me dejaste: recuerdo con lágrimas lo poco vivido, la canción que antes era nuestra y hoy me causa escalofríos, y aquellas victorias mías, las escasas veces que logré hacerte sonreír.
+
+Quizá por eso, todo lo que sé de sonrisas se lo debo a «Romeo y Julieta», una pareja que alguna vez observé entre la gente. Reían sin pausa, como si el amor mismo se hubiera encarnado en ellos sin pedir permiso. Había en su forma de mirarse algo que no necesitaba explicación, y por un momento pensé en aprender de esa ligereza; pero entendí que aquello no me pertenecía, que era un mundo cerrado en sí mismo, mientras el mío, en contraste, comenzaba a ceder.
+
+Con esa certeza a cuestas, de regreso a casa, escribí un mensaje que nunca envié. Fue entonces cuando supe que el tuyo sería el último, porque tu orgullo dicta que, si no lo hago yo, no lo hará nadie. Ahora entiendo que el orgullo también se contagia: me miro al espejo y encuentro a un hombre cobarde. No tengo fuerzas para luchar por alguien que no teme perderme, aunque te hayas convertido en la parte favorita de mis días.
+
+Aun así, sé que no puedo controlar el destino, pero sí construir el mío: una historia para ti en la que te vea sonreír cada día. Una historia escrita por mis manos, aunque yo jamás sea el protagonista. Porque, en este mundo confuso, la única certeza que me queda es entender que en tu vida ya no hay lugar para mí; ni siquiera una imagen residual de quien alguna vez intentó amarte.
+
+
+% ── Cabellos que hipnotizan
+\chapter{Cabellos que Hipnotizan}
+\frase{Jamás pensé que el mejor día de mi vida fuera una persona.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{M}}{irando} fijo al suelo, mientras mi imaginación se aferraba a tu mano, experimentaba ese silencio tímido de quienes no se atreven a confesar el incendio que llevan dentro. Era un silencio denso, pero también dulce, como si guardar lo que sentía fuera la única forma de no romper el momento.
+
+Te miraba con una esperanza callada, esperando que mis ojos dijeran por mí lo que mi voz no alcanzaba a decir. Pero tú, ajena a mi pequeño naufragio, cantabas con una alegría que me conmovía más de lo que podía admitir. Era «Fantasías», una canción que no fue escrita para nosotros, pero que al salir de tus labios se volvía especial, casi íntima, como si por un instante nos perteneciera.
+
+Adoraba verte así, tan tuya, ignorando al mundo y viviendo ensimismada en ese instante. Había en tu forma de estar algo profundamente libre, algo que me hacía quedarme en silencio solo para no interrumpirte. Mientras bebías de ese trago, yo no podía evitar desear, con una inocencia casi absurda, ser ese vaso por un segundo, solo para rozar tus labios y sentirme un poco más cerca de ti.
+
+
+Y fue en medio de esa escena suspendida que todo empezó a tomar una forma más clara: estábamos en Gustosy, ese pequeño refugio a las afueras del campus donde el tiempo parece hacerse más lento entre platos compartidos y copas que prometen un valor que a veces no tenemos. Allí, entre el bullicio suave de los estudiantes y ese ambiente cargado de risas y confidencias, el aire se sentía denso, lleno de todo lo que aún no me atrevía a decirte.
+
+Jugamos al «Yo nunca...», y cada sorbo se volvía un paso más hacia esa sinceridad que asoma cuando uno deja de pensar tanto. Brenda, Jhon, Sarai, Jair, Daniel... los nombres se repetían casi como un ritmo, como un pequeño ritual que nos iba acercando, sin darnos cuenta, a ese punto en el que las verdades empiezan a asomar con un poco de calor en el pecho.
+
+Hasta que, inevitablemente, el «tenemos que irnos» rompió el encanto. La voz de la hermandad Capchi anunció el siguiente destino: ¡Goo Paradise! Y tú te iluminaste con la idea, vibrando con ese entusiasmo tan tuyo que siempre logra desordenarme por dentro. Yo, en cambio, me quedé un paso atrás, recogiendo mis suspiros y dejándolos extraviarse en esa sombra viva que te nace de la cabeza, en ese idioma oscuro que el viento pronuncia sin aprenderlo, y que, incluso a la distancia, me desarma como si en cada uno de sus giros alguien estuviera diciendo mi nombre sin voz.
+
+
+Había algo en tu cabello —en su forma libre, en su manera de moverse contigo— que me dejaba sin palabras. Y, sin darme cuenta, me quedé ahí, mirándote un poco más de lo necesario, como si en ese gesto sencillo pudiera guardar algo de ti para después.
+
+Ya afuera, salimos a la calle con la noche cayendo sobre nosotros. Mi inseguridad —esa enfermedad crónica— me susurraba que no era el momento. «Joder, qué manera de complicarme la vida», pensaba, mientras intentaba armar en mi cabeza algo digno de ti, una frase que estuviera a la altura de lo que sentía… pero cada intento se deshacía antes de nacer, como si las palabras, justo contigo, hubieran decidido abandonarme.
+
+Y como si el destino insistiera en ponerme a prueba, apareció la ironía: «dos hombres, un camino». Jhon se aferraba a la escena con una obstinación desesperante, mientras yo imploraba, en silencio, a los dioses del Olimpo un rayo fulminante que lo redujera a cenizas o, cuando menos, que algún ovni lo abdujera sin pedir permiso, o que la tierra, en un gesto mínimo de compasión, decidiera abrirse justo bajo sus pies y se lo tragara con la discreción de quien entiende que hay presencias que sobran... Sobre nosotros, el cielo se volvía cómplice, anunciando ese suicidio masivo de gotas que solo la lluvia de noviembre se atreve a consumar.
+
+Cuando al fin la soledad nos alcanzó, el miedo a ser feliz se alzó ante mí como un muro silencioso. Buscamos refugio bajo el llanto de unas nubes que ya no sabían contenerse y terminamos dejándonos llevar por la ciudad, hasta caer en esos dos asientos, justo detrás de los reservados: un rincón estrecho, casi clandestino, donde por primera vez el mundo pareció reducirse a nosotros.
+
+En ese espacio mínimo, apoyé la cabeza en el respaldo delantero, con las manos temblando como si sostuvieran algo irreparable. Entonces me soltaste la pregunta que me dejó sin defensa:\\
+—¿No tienes algo que decirme?
+
+El silencio se estiró hasta volverse insoportable, y cuando por fin hablé, mi voz —torpe, insuficiente— apenas alcanzó a decir: \\
+—Ya te lo dije.
+
+Fue en ese instante cuando entendí que no podía seguir habitando ese modo cobarde en el que llevaba tanto tiempo escondido. Mis labios ardían con una urgencia que ya no cabía en el pecho y, sin pensar demasiado, tomé tu mano. Encajó en la mía con una naturalidad que asustaba: como si siempre hubiera estado destinada a estar ahí.
+
+No hubo discurso ni palabras brillantes. Solo ese gesto, simple y definitivo, donde todo lo que no supe decir encontró su forma. Y entonces lo dije —al fin— sin adornos, sin estrategia, sin miedo: te amo.
+
+Afuera, la lluvia había cesado. El cielo guardaba un silencio extraño, como si también él estuviera esperando algo. Ese 27 de noviembre, en la quietud de una combi, entendí que amarte no era una posibilidad, sino el único camino que valía la pena recorrer.
+
+Me despedí de ti con un beso que no pedía permiso, y con un «te amo» que, desde entonces, sigue ardiendo —lento, persistente— en algún lugar donde el tiempo ya no alcanza.
+
+% ── Corazón a medias
+\chapter{Corazón a medias}
+
+\frase{Después de todo, la muerte es solo un síntoma de que hubo vida.}{Mario Benedetti}
+
+\lettrine{\textcolor{geoteal}{T}}{al vez} te hayas preguntado qué sucede en mí o a qué se debe este repentino silencio. Seguramente no dices nada y yo solo te he seguido la corriente, actuando como debí actuar desde hace tiempo. Sin embargo, sigo sin comprender el porqué de tus horas mudas. A veces me da por pensar que tu silencio no es más que un juego; un juego que voy perdiendo antes de empezar. Estás jugando a ser fuerte, fingiendo que no te duele el mensaje que te dejé «en visto»; juegas a que ya nada te importa, a que ya no me extrañas.
+
+Es un tablero en el que yo ya vaticinaba mis derrotas. Tú no entenderías el motivo de mi pausa ni la decisión de no escribirte más. Me duele en demasía, pero es un silencio necesario: lo nuestro entró en picada desde el momento en que sentí que mi presencia se volvía aburrida. Llegué a pensar que no soy divertido e incluso —en un arranque de inseguridad— que soy demasiado feo para ti.
+
+En nuestras últimas citas, me sentí como un espectador de mi propio desinterés. Entre más incesantemente te buscaba, más te perdía. Tus respuestas en Messenger se convirtieron en una larga ausencia de líneas; respondías solo por cortesía, para no dejarme en visto, y eso era todo. Yo me esforzaba en investigar temas que te causaran asombro o dudas, buscando una chispa que ya se había apagado. Pero no supe cómo captar tu atención, mucho menos cómo hacerte suspirar tras la pantalla. Sentía que estaba forzando un engranaje roto. Jamás quise ser esa piedra en el zapato que incomoda y ralentiza el paso de quien desea correr.
+
+Tal vez ahora entiendas por qué nunca te hice una llamada. Ya lo sabes y lo repito: «soy orgulloso, pobre, triste... aburrido». No soy de esas personas con las que el tiempo se vuelve insuficiente porque siempre saben qué decir. No es autodestrucción lo que plasmo aquí, es la honestidad de quien se cansó de callar por miedo a perderte. Pero aferrarse a alguien a quien le da igual tenerte o no, es una completa estupidez. Es tiempo de ser francos, aunque la verdad nos queme.
+
+Gracias por esos días maravillosos; llegamos muy rápido a un destino que no nos pertenecía. No quiero nutrir de falsas ilusiones a este corazón que ama con una fuerza de animal, pero que ya no tiene miedo a la soledad. Me siento orgulloso de no haber fingido ser el «Príncipe Azul» que buscabas; fui yo, con mis errores y mis sombras. La última vez que te vi tenías una curiosa sonrisa. No sé si mostraba tu alivio o si ocultabas un dolor similar al mío. Pero he descartado la segunda opción... porque nunca te vi sonreír así cuando estabas conmigo.
+
+
+% ── De mí, para mí
+\chapter{De mí, para mí}
+\frase{Tengo la horrible sensación de que pasa el tiempo y no hago nada y nada sucede, y nada me conmueve hasta la raíz.}{Mario Benedetti}
+
+\lettrine{\textcolor{geoteal}{C}}{rees} realmente que alguien como tú puede resistir un dolor de este calibre. No te engañes, Daniel. Te veo tratar de aparentar una fortaleza que no tienes, cuando en realidad lo único que anhelas es correr a sus brazos. No sé cuánto tiempo más piensas sostener esta máscara. Créeme que, en este esfuerzo titánico por olvidarla, solo estás logrando que su recuerdo se tatúe con más fuerza en tu memoria.
+
+¿Por qué ese afán de arrancarla de tu mente, si conservarla en tu vida era tu mayor anhelo? ¿Por qué te conformas con refugiarte en tu imaginación, cuando hace nada podías contemplarte en sus ojos y morir en sus labios? ¡Ay de ti, Daniel! Te compadezco, mi maldito «yo». Pero si no luchas por ella, si dejas que tu orgullo se convierta en tus barrotes, juro que ese mismo orgullo se multiplicará por el infinito hasta asfixiarte. No es un chantaje, es el empujoncito que te hace falta. A veces es necesario un acto de valentía suicida, o simplemente aceptar ser devorado por el silencio.
+
+No seas egoísta contigo mismo. Sé que su ausencia te quema; te duele tanto que, al mirar a ese pequeño compañero de cuatro patas, la extrañas aún más, porque ella fue el territorio de tus mejores alegrías. ¡Maldita sea, Daniel! Deja de autodestruirte. Si te sirve de consuelo, entiende esto: ella también sufre por ti.
+
+¿De verdad quieres ganar esta guerra de silencios? ¿Quieres destruir los días de ternura, las ansias y los besos embriagadores solo por decir que tuya es la victoria? Sería una tragedia aumentar tu tormento sabiendo que ya no puedes vivir con la condena de no tenerla nunca más.
+
+Tal vez hoy era el día para hablarle y no arrugar como un cobarde. Tal vez hoy tenías que tragarte ese orgullo, reducirlo a nada y vencer tus miedos de una vez por todas. Daniel, hoy sientes que te mueres, pero el fin de una historia no es el fin de tu vida, ni el naufragio de tu felicidad. Pase lo que pase, yo seguiré pensando que ella es tu trébol de cuatro hojas, tu Venus de Milo, tu Afrodita personal. Ella es, en realidad, ese «todo» que siempre quisiste encontrar.
+
+
+% ── Descarga sentimental
+\chapter{Descarga sentimental}
+\frase{El problema de este mundo es que la gente inteligente está llena de dudas mientras que los estúpidos están llenos de confianza.}{Charles Bukowski}
+
+\lettrine{\textcolor{geoteal}{P}}{ersonas} con exageradas dosis de valentía andan al acecho, vigilando de cerca a quien te roba el sueño. Se camuflan en perfiles falsos, en sombras digitales y en identidades que no les pertenecen; todo con el único fin de conquistar, seducir o flirtear de la manera más común y ordinaria. Algunos, que se creen expertos en el arte de la palabra, lanzan promesas bien escritas pero totalmente vacías, arrojándose al vacío con la esperanza de tocar fondo algún día. Están ahí, insistentes, tras de ella, una y otra vez, sin tregua.
+
+Otros, más osados pero carentes de todo respeto, ven en el cristal de una pantalla el medio perfecto para transmitir la vulgaridad de sus vidas. Son seres que no conocen de límites, derramando su existencia en mensajes que solo ensucian el aire. También están los sigilosos, los que armados con un humor barato y «memes», creen ver atisbos de esperanza en el asedio constante. Se creen creativos en su propia estupidez, pseudobribones que se refugian tras el brillo de una pantalla con un único propósito: joder, joder y volver a joder. Su inspiración no es el arte, es el hostigamiento; un acoso disfrazado con letritas más o letritas menos, donde confunden la insistencia con el ingenio. No se dan cuenta de que su persistencia no es virtud, sino el eco ruidoso de su propia vaciedad.
+
+
+% ── El clic que se detuvo en el aire
+\chapter{El clic que se detuvo en el aire}
+
+\frase{Lo bueno de los años es que curan heridas, lo malo de los besos es que crean adicción.}{Joaquín Sabina}
+
+\lettrine{\textcolor{geoteal}{H}}{ola}. Discúlpame por incomodarte con mi mensaje, pero la necesidad de hacerlo ha llegado a mí. Sabes, aquel día cuando terminamos la relación, pensé que lo mejor era eso. Fue una decisión egoísta de mi parte; solo pensé en mí y creí hacer lo correcto. Tal vez fue así por un instante, pero después de ello todo ha sido una tortura constante. Verte a diario, más que felicidad, me ha causado dolor; ver que eres feliz con los de tu entorno me ha hecho pensar que las cosas están bien así.
+
+Me duele ver que alguien te haga reír como yo lo hacía; a mí me costaba hacerlo y ahora en ti se ha vuelto una constante. No soporto ver que otros te vean, pero ¿quién soy yo para decirte eso? No soy nadie, ¿verdad? Quizá solo soy alguien que se enamoró por primera vez, todo porque tú has sido distinta y has roto mis esquemas, pero lastimosamente no quiero aceptar que la realidad ya es otra.
+
+Aquella tarde fue el último día en que pude verte. Tuve muchas ganas de hablarte, de despedirme de ti, pero arrugué como un cobarde. En realidad, he intentado buscarte para decirte todo esto, pero no lo he hecho y me he tenido que tragar mis palabras solo por no querer incomodarte. Estoy asumiendo este dolor que me causa el ya no estar contigo y fingir ser fuerte; pero no, ni siquiera puedo conciliar el sueño. Es desesperante no poder dormir más de media hora y levantarse con el pecho latiendo tan fuerte sin poder hacer nada. Mis noches se han convertido en eso, y créeme que no he visto noches tan oscuras como las de ahora.
+
+Sabes, no he dejado de amarte; ese es el punto crucial de lo que trato de decir. Lejos de ti me siento mal, cerca me quedo sin sentidos. Ya ni recuerdo cuándo fue la última vez que tuve concentración en algo, pero sí sé que el causante de todo esto he sido yo mismo. Dime cómo hago para seguir, cómo hago para levantarme, cómo hago para volver a respirar, cómo hago para que confíes en mí de nuevo. Y si ya es tarde, dime cómo hago para superar todo esto; no es fácil, tampoco lo sería.
+
+No dejes que mi mundo termine por desmoronarse. Esta es la verdad que no he sido capaz de admitir: «te extraño mucho» y una parte de mí muere sin ti. Desearía tener un segundo más para quedarme contigo, un momento que pueda recordar con ternura, un último instante donde podamos estar juntos otra vez. Pero si ello no es posible, no hagas nada. No te molestes en contestarme; sé también entender el significado que tiene el silencio.
+
+% ── Creí que dolería menos
+\chapter{Creí que dolería menos}
+\frase{Tienes que morir unas cuantas veces antes de poder vivir de verdad.}{Charles Bukowski}
+
+\lettrine{\textcolor{geoteal}{S}}{ería} mejor olvidar e intentar pasar de página escapando de eso que tanto mal nos hizo? No, claro que no. Porque estaríamos eliminando toda posibilidad de aprender de nuestros errores, toda posibilidad de poder crecer y de demostrarle al mundo que sobrevivimos a eso; y que tiren lo que nos tiren, no nos van a poder derrotar.
+
+Si con ella fue una mala experiencia, no la olvides. Recuérdala para aprender de ella y que nunca más te vuelva a pasar. Que sea una enseñanza para el futuro y que para el día de mañana estés preparado. Por eso yo prefiero nunca olvidar, sino más bien encargarme de asimilar y superar.
+
+Porque la vida es una sola y sería una lástima andar borrando momentos y desperdiciando años tan escasos que nos regala el destino. Ya que todo lo vivido siempre suma, nunca resta.
+
+
+% ── El peso de lo que no se dice
+\chapter{El peso de lo que no se dice}
+\frase{Te dije adiós con los ojos, pero mi corazón se quedó sentado esperando a que te dieras la vuelta.}{Benjamín Griss}
+
+\lettrine{\textcolor{geoteal}{E}}{stos} días han sido todo y nada. No comprendo por qué me niego a decirte adiós, si tú ya me dejaste ir hace tiempo. Lo entendí ese día en que, por obligación, coincidimos. A pesar de que estaba decidido a no verte, y muy a pesar de la estricta conversación que tuve conmigo mismo sobre cómo debía actuar, bastó una mirada coincidentemente cegadora para que todo lo planeado se fuera al mismísimo lugar a donde van las heces.
+
+Yo, por alguna razón —como si fuera a darme la vitalidad que necesitaba o simplemente para sobrevivir—, quería correr hacia ti. Quería abrazarte como tú solías hacerlo: con todas tus fuerzas, con ese amor que rebasaba tu orgullo y con la seguridad de quien se da un pellizco para saber que no está soñando. Lo hubiera hecho; no me hubiera importado la presencia de extraños ni conocidos. Pero me preguntaba: ¿Cómo reaccionarías? ¿Sería correspondido? ¿Me habrá extrañado tanto como yo a ella?
+
+En ese instante, me quedé atado de pies y manos por mi propia inseguridad. Debo decirte que, si seguía allí en la Facultad, perdería la facultad de respirar; me lo advertía esa extraña sensación en mi pecho. Un dolor punzante en el corazón y el miedo a que me olvides, mientras yo te sigo extrañando, me alejaban de la realidad, transportándome a una dimensión inmutable.
+
+Jamás sabrás cómo me sentí ese día; de hecho, hubiera preferido quedarme en casa y seguir fingiendo que soy fuerte. Te echo mucho de menos. Extraño nuestras citas bajo esas infaltable lágrimas de cielo. Extraño tenerte cerca y susurrarte al oído un «te amo infinito». Deseo tanto curar mis sufrimientos y reemplazarlos con ratos imborrables. Quiero ser capaz de no verte a cada instante en mis pensamientos, pero tampoco puedo asimilar la tragedia que sería jamás volver a verte.
+
+Oh Dios, ¿para qué tanta tortura? ¿Para qué tanto amor hacia alguien, si el amor hacia uno mismo es casi inexistente? ¿Por qué permites sufrir a alguien que no hace más que amar en silencio? ¿Por qué no me bendices con la muerte? Hace mucho que estoy hastiado. Este lugar no está hecho para mí, ni para nadie que regala lo mejor de sí.
+
+
+% ── El eco de una sombra presentida
+\chapter{El eco de una sombra presentida}
+\frase{Estaba acostumbrado a las sombras, hasta que tus ojos decidieron inventar un nuevo amanecer en mi pecho.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{H}}{asta} el día en que llegaste, estoy seguro de que nada bueno le había pasado a mi vida. No podría decir que vivía mi día a día como si mañana fuera a acabarse el mundo por el impacto de un asteroide o por una invasión alienígena. De hecho, yo moría día a día con la siempre presente indiferencia de las personas; y por qué no decirlo, con la indiferencia del amor, con toda la frialdad del mundo instalada dentro de mí.
+
+A veces, me permitía creer en la idea de que alguien llegaría en mi agonía, a modo de casualidad, tal vez para cambiar la vida del hombre solitario, silencioso e insociable en el que me había convertido.
+
+Soñé muchas veces con la silueta de una mujer, y me atrevo a decir que aquella figura misteriosa y ensombrecida de mis sueños eras tú. Me hubiera encantado tanto hablarte de cada uno de esos sueños, incluso si no hubieras creído en ninguno de ellos.
+
+
+% ── No pude Escribirte un Haiku, pero te Escribí un Acróstico
+\chapter{No pude Escribirte un Haiku, pero te Escribí un Acróstico}
+\frase{Tus ojos son la única verdad que mi corazón no necesita cuestionar.}{Benjamin Griss}
+
+\noindent\textit{\textbf{\textcolor{geoteal}{B}}rillan tus ojos y, sin darme cuenta, todo empieza a calmarse,} \\
+
+\noindent\textit{\textbf{\textcolor{geoteal}{R}}íes a mi lado y el mundo deja de ser ruido,} \\
+
+\noindent\textit{\textbf{\textcolor{geoteal}{E}}nciendes en mí lo que creía apagado,} \\
+
+\noindent\textit{\textbf{\textcolor{geoteal}{N}}uestro tiempo se llena de instantes que no necesitan explicación,} \\
+
+\noindent\textit{\textbf{\textcolor{geoteal}{D}}ime que también sientes este latir que no sabe fingir,} \\
+
+\noindent\textit{\textbf{\textcolor{geoteal}{A}}mor mío, quédate siendo tú… así, como eres.}
+
+
+% ── Qué no daría
+\chapter{Qué no daría}
+
+\frase{Daría lo que fuera por ser el lugar donde siempre quieras volver cuando el mundo se ponga difícil.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{Q}}{ué} no daría porque mis letras, y cada una de ellas, se conviertan en poesía. Qué no daría porque mi voz pudiera acariciarte de la misma forma que lo hacen mis manos cada vez que cierro mis ojos. Qué no daría porque mis palabras vencieran tus males y transformaran tus pétalos marchitos en rosas blancas creciendo en el desierto.
+
+Qué no daría por ser ese abrazo que curara tus angustias. Ese calor que te abrigara por las noches más oscuras. Ese sueño que quiere ser realidad, pero aún no se anima. Qué no daría por verte sonreír, aunque sea una vez entre mis brazos; poder mirarte fijo a los ojos, decirte cuánto te amo y sentir el brillo de tu alma atravesándome el pecho, dándome a entender que todo está bien, que ya no hay sufrimiento en tu voz y que esos ojos que tanto amo no se opaquen jamás.
+
+Qué no daría, mi amor... todo no alcanza. Mucho más de lo que existe te lo entregaría por verte sonreír; mucho más de lo que existe es lo que haría con tal de que seas feliz.
+
+
+% ── El renacer de mis cenizas
+\chapter{El renacer de mis cenizas}
+
+\frase{Me perdí buscando el orgullo, y ahora que lo encontré, me di cuenta de que no sirve para abrazarte.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{S}}{ufrir} siempre se me ha hecho más fácil, pero este sufrimiento es muy distinto a los que he experimentado. Siento que hay algo dentro de mí que me está atormentando y es una sensación la cual me está torturando lentamente. Estoy atrapado en un lugar oscuro por mi propia cuenta; me estoy haciendo daño y esto no quiere parar.
+
+De hecho, «yo» no soy «yo» ahora que estoy sin ti. Me duele que lo nuestro haya durado un momento —tal vez más—, pero yo lo sentí como una eternidad. Me duele que no me haya dado la oportunidad de volver contigo y ahora eso es lo que más anhelo. Me duele que no haya hecho nada por nosotros por mi estúpido orgullo, por promesas que me hice que no tienen ningún sentido ahora. Ya no más; no quiero quitar de mi camino la posibilidad de ser feliz.
+
+Permíteme acercarme a tu corazón una vez más, dibujar sonrisas en tu rostro. Permíteme crear una historia diferente para nosotros y, sobre todo, ser una versión nueva para ti. Perdóname por no luchar por ti cuando querías que lo haga; quizá es tarde para hacerlo y, si es así, lo lamentaré por el resto de mis días. No puedo soportar estar así contigo, me duele en demasía, como también tener que fingir que estoy bien cuando en realidad estoy hecho trizas. Por favor, haz que lo nuestro...
+
+
+% ── El refugio de las sombras
+\chapter{El refugio de las sombras}
+\frase{A veces el único lugar donde todavía somos nosotros es en el recuerdo que mi mente se inventa para no perderte.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{E}}{l} vacío se siente; viene acompañado de soledad, miseria y tristeza. Me siento vulnerable. La ilusión de recuperar aquella sonrisa que solías causar ya no está; es que esa cualidad mía de autodestrucción está siempre por encima de mí, me lleva kilómetros de ventaja y no sé lo que eso significa. A mí la vida me habla con un tono diferente; nunca diría que es buena, lo puedo notar sin esforzarme.
+
+Miles de personas a mi alrededor, pero jamás tú. Eso siempre ha sido claro para mí; aun así, mis esperanzas de volverte a ver no han muerto. Llevo en mi pecho ese amor que un día causaste, y ahí mismo mis palabras, listas para cuando te vea. ¿Cuándo será?, me pregunto. Y entonces me vuelvo a sentar en mi esquina a recordarte, porque tal vez esa sea la única forma en que pueda verte.
+
+Ahí te veo y me veo, pero ese «yo» no se parece en nada a mí: él sonríe. De pronto me doy cuenta de que he sido consumido por mi imaginación, una imaginación que es mi única aliada; alguien que me reconforta, me ilusiona, me transporta y me lleva a tu mundo, a tu vida, a tus sueños, a tus pensamientos... a tu corazón.
+
+
+% ── El eco de tu nombre
+\chapter{El eco de tu nombre}
+
+\frase{Te llevo en los pensamientos donde nadie me ve, donde el amor no necesita permiso para existir.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{S}}{abes} qué deseo en este momento. Deseo con todas las fuerzas de mi corazón meterme en la cabeza de quien tanto menciono; quisiera saber si estoy presente allí, como ``ELLA" lo está en mí. Incluso deseo robarle todos sus miedos y reemplazarlos con ratos imborrables, aquellos que te sacan una sonrisa con tan solo pensarlo.
+
+Quisiera que sonría siempre, aun así no sea yo quien provoque esa sonrisa. Quisiera decirle lo hermosa que es cuando la miro distraída; quisiera poder hablarle y no arrugar como un cobarde. Quisiera que sepa que no hay día en que no la mencione y, sobre todo, quisiera que sepa que he llegado a un punto en el que se me ha hecho difícil no sentir amor por ``ELLA"...
+
+
+% ── Te dejo ir...
+\chapter{Te dejo ir...}
+
+\frase{A veces, la única forma de volver a encontrarse es dejando de buscarse en los ojos de quien nunca nos vio.}{Benjamin Griss}
+
+\lettrine{\textcolor{geoteal}{S}}{eguro} hay quien quiera leer estas palabras; las escribí pensando en los dos, pensando en cómo era nuestro amor. Siempre amé la manera en la que salíamos adelante y en la que no importaba el tiempo separados, siempre volvíamos el uno al otro porque me gustaba pensar que realmente nos correspondíamos. Era un orgullo para mí caminar de tu mano y ser tu compañero de vida; te juro, mi amor, que me sentía el más fuerte del mundo cuando me contabas tus problemas y me decías que todo era mejor conmigo.
+
+Y hoy, simplemente, ya no podemos vernos a la cara, tampoco escribirnos esos mensajes que significaban mucho para ambos, ni aquellas peleas a las que con un beso poníamos fin y que ahora ya no están. Creo que todo comenzó a ir en picada y no había nada que se pudiera hacer; tampoco lo intenté. Habías herido mi corazón y terminé de herirlo por mí mismo.
+
+Realmente no me amaste y yo lo sabía, pero me gustaba engañarme pensando que era así. No te culpo; el hecho de que siempre buscaras algo más que no fuera yo, aun cuando intenté darte todo, no significa que alguno de los dos haya fallado. Creo que algunas veces forzamos tanto las cosas solo pensando en nosotros, pensando en tener mejores momentos, pero al final a quien solo haces feliz es a ti mismo y crees estar viviendo una historia diferente con esa persona.
+
+Estoy vacío en este momento… Te amo tanto que, aunque ya no voy a estar contigo, solo espero que estés bien. Que la persona con la que vayas a estar te proteja, te abrigue en sus brazos y seque esas lágrimas cuando se deslicen por tus mejillas; sobre todo, espero que alguien pueda quererte más de lo que te quise yo. Créeme que a estas alturas he perdonado cada falla, incluso lo que hacías y por lo cual, aun con todo, te hiciste la enojada. No tienes que temer nada, porque no quiero guardarte rencor.
+
+Me rindo porque no puedo más contigo, porque en el proceso de amarte me perdí; porque hace tanto tiempo que no me encuentro y estar contigo solo hacía que me perdiera más. Me despido porque es bastante agotador y desgastante luchar, y más aún cuando luchas solo contra todo y contra todos. Me rindo porque, aunque te amé más que a nada, no hay quien me ame a mí, ni siquiera yo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ── Microcuento
+
+\chapter{Microcuento}
+
+Tenía dos manzanas en la mano; mamá se acercó y me preguntó si le daría una. Yo, rápidamente, mordí una y luego la otra. Vi cómo se congeló su sonrisa y ella trató de no mostrar su decepción, pero le di una de las manzanas y le dije: «Toma, mamita, esta es la más dulce».
+
+-- \textit{Créditos al autor}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{1.5cm}
+
+\begin{center}
+    \begin{minipage}{0.75\textwidth}
+        \begin{center}
+            \textcolor{geogray}{\rule{2cm}{0.3pt} \quad \decotwo \quad \rule{2cm}{0.3pt}}\\[0.8cm]
+            {\itshape\large\color{geodark}
+            Este libro no nació de la perfección,\\
+            sino del valor de sentir en voz alta.\\[0.5cm]
+            Cada página fue un paso hacia la luz\\
+            de alguien que aprendió a no callarse.\\[0.5cm]
+            Si llegaste hasta aquí,\\
+            es porque también tú\\
+            llevas un incendio adentro\\
+            que merece ser contado.}\\[0.8cm]
+            \textcolor{geoocher}{\decoone}\\[0.5cm]
+            {\small\scshape\color{geogray} --- Daniel Ramos}
+        \end{center}
+    \end{minipage}
+\end{center}
+
+\vspace{2cm}
+
+
+
+
+\newpage
+
+
+\noindent
+\begin{center}
+
+{\color{geoteal!50}\scalebox{1.5}{\decofourleft \quad \decoone \quad \decofourright}}
+
+\vspace{0.8cm}
+
+\includegraphics[width=0.98\textwidth]{AMORGURAS.png}
+
+\vspace{0.8cm}
+
+{\color{geoteal!50}\scalebox{1.5}{\decoone}}
+
+\end{center}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
